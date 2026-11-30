@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "preinstall": "node scripts/check-version.js",
-    "dev": "turbo run dev",
-    "build": "turbo run build",
+    "dev": "node init && turbo run dev",
+    "build": "node init && turbo run build",
     "test": "turbo run test",
     "coverage": "turbo run coverage",
     "lint": "turbo run lint",
@@ -18,6 +18,7 @@
     "test:csp-hashes": "node scripts/check-csp-hashes.mjs",
     "test:security-headers": "node scripts/check-security-headers.mjs",
     "verify:contracts": "tsx scripts/verify-contract-addresses.ts",
+    "verify:reproducible-build": "tsx scripts/verify-reproducible-build.ts",
     "check:wasm-size": "tsx scripts/check-wasm-size.ts",
     "check:contract-benchmarks": "tsx scripts/check-contract-benchmarks.ts",
     "bundle:check": "pnpm --filter @meridian/web bundle:check",
